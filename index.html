@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Task Scheduler Optimization System</title>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="tag">DSA Project • Greedy Algorithm • Priority Queue • Scheduling</p>
+      <h1>Task Scheduler Optimization System</h1>
+      <p>
+        A constraint-aware scheduler that optimizes task execution order using
+        sorting, priority queue, heap, and greedy scheduling logic.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <div class="card">
+        <h2>Add Task</h2>
+
+        <form id="taskForm">
+          <label>Task Name</label>
+          <input type="text" id="taskName" placeholder="Example: Complete DSA Assignment" required />
+
+          <label>Priority</label>
+          <select id="priority">
+            <option value="5">5 - Critical</option>
+            <option value="4">4 - High</option>
+            <option value="3">3 - Medium</option>
+            <option value="2">2 - Low</option>
+            <option value="1">1 - Very Low</option>
+          </select>
+
+          <label>Deadline Time Unit</label>
+          <input type="number" id="deadline" min="1" placeholder="Example: 8" required />
+
+          <label>Execution Time Unit</label>
+          <input type="number" id="duration" min="1" placeholder="Example: 2" required />
+
+          <label>Profit / Importance Score</label>
+          <input type="number" id="profit" min="1" placeholder="Example: 100" required />
+
+          <button type="submit">Add Task</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>What-if Controls</h2>
+
+        <label>Priority Weight</label>
+        <input type="number" id="priorityWeight" min="1" value="10" />
+
+        <label>Profit Weight</label>
+        <input type="number" id="profitWeight" min="1" value="1" />
+
+        <label>Maximum Available Time</label>
+        <input type="number" id="maxTime" min="1" value="15" />
+
+        <button onclick="runScheduler()">Run Optimization</button>
+        <button class="secondary" onclick="loadSampleTasks()">Load Sample Tasks</button>
+        <button class="danger" onclick="clearTasks()">Clear All</button>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card">
+        <h3>Total Tasks</h3>
+        <p id="totalTasks">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Scheduled Tasks</h3>
+        <p id="scheduledTasks">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Missed Tasks</h3>
+        <p id="missedTasks">0</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Total Score</h3>
+        <p id="totalScore">0</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Input Task Dataset</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Priority</th>
+              <th>Deadline</th>
+              <th>Duration</th>
+              <th>Profit</th>
+              <th>Weighted Score</th>
+            </tr>
+          </thead>
+          <tbody id="taskTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Sorted Task List</h2>
+      <p class="small-text">Tasks sorted by earliest deadline first.</p>
+      <pre id="sortedOutput">No sorted output yet.</pre>
+    </section>
+
+    <section class="card">
+      <h2>Priority Queue / Heap Operations</h2>
+      <p class="small-text">Shows heap decisions during optimization.</p>
+      <pre id="heapOutput">No heap output yet.</pre>
+    </section>
+
+    <section class="card">
+      <h2>Optimized Execution Timeline</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Order</th>
+              <th>Task</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Deadline</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="timelineTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Missed Deadline Tasks</h2>
+      <div id="missedList">No missed tasks yet.</div>
+    </section>
+
+    <section class="card">
+      <h2>Performance Report</h2>
+      <pre id="reportOutput">Run optimization to generate report.</pre>
+      <button onclick="downloadReport()">Download Report</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built using HTML, CSS, JavaScript, Greedy Algorithm, Sorting, and Priority Queue.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
